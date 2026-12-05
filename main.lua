@@ -176,18 +176,19 @@ local function drawStat(key, x, y, color)
 end
 
 function love.load()
-    local koreanFont = "C:/Windows/Fonts/malgun.ttf"
-    if love.filesystem.getInfo(koreanFont) then
-        fonts.title = love.graphics.newFont(koreanFont, 30)
-        fonts.medium = love.graphics.newFont(koreanFont, 20)
-        fonts.small = love.graphics.newFont(koreanFont, 16)
-        fonts.tiny = love.graphics.newFont(koreanFont, 13)
-    else
-        fonts.title = love.graphics.newFont(30)
-        fonts.medium = love.graphics.newFont(20)
-        fonts.small = love.graphics.newFont(16)
-        fonts.tiny = love.graphics.newFont(13)
+    local koreanFont = "assets/malgun.ttf"
+    local function loadFont(size)
+        if love.filesystem.getInfo(koreanFont) then
+            local ok, font = pcall(love.graphics.newFont, koreanFont, size)
+            if ok then return font end
+        end
+        return love.graphics.newFont(size)
     end
+
+    fonts.title = loadFont(30)
+    fonts.medium = loadFont(20)
+    fonts.small = loadFont(16)
+    fonts.tiny = loadFont(13)
     love.math.setRandomSeed(os.time())
     resetGame()
 end
