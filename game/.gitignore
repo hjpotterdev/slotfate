@@ -1,0 +1,22 @@
+# LÖVE2D 저장 데이터 및 로컬 설정
+*.sav
+*.save
+*.bak
+*.tmp
+save/
+saves/
+local/
+.env
+.env.*
+!.env.example
+
+# 운영체제 및 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 빌드 결과와 로그
+build/
+dist/
+*.log
